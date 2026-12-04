@@ -19,11 +19,15 @@
     "pretest": "npm run build",
     "test": "karma start karma.config.cjs",
     "prepublishOnly": "npm run build",
-    "postpublish": "npm publish --ignore-scripts --@github:registry='https://npm.pkg.github.com'"
+    "postpublish": "npm publish --ignore-scripts --@github:registry='https://npm.pkg.github.com'",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts"
   },
   "prettier": "@github/prettier-config",
   "devDependencies": {
+    "@changesets/cli": "^2.30.0",
     "@github/prettier-config": "0.0.4",
+    "@types/node": "14.14.37",
     "chai": "^4.3.4",
     "chromium": "3.0.3",
     "eslint": "^7.24.0",
