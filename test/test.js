@@ -29,6 +29,29 @@ describe('typing-effect', function () {
   })
 
   describe('content typing', function () {
+    it('preserves existing nodes and types a supplementary character in one step', async function () {
+      const element = document.createElement('typing-effect')
+      element.setAttribute('data-lines', JSON.stringify(['\u{1f680}']))
+      element.setAttribute('data-character-delay', '1')
+      const content = document.createElement('span')
+      content.setAttribute('data-target', 'typing-effect.content')
+      const prefix = document.createElement('strong')
+      prefix.textContent = 'Go'
+      content.append(prefix)
+      element.append(content)
+      const frames = []
+      const observer = new MutationObserver(() => frames.push(content.textContent))
+      observer.observe(content, {childList: true, characterData: true, subtree: true})
+      const complete = once(element, 'typing:complete')
+      document.body.append(element)
+      await complete
+      observer.disconnect()
+      element.remove()
+
+      assert.deepEqual(frames, ['Go\u{1f680}'])
+      assert.strictEqual(content.firstChild, prefix)
+    })
+
     it('types a single line', async function () {
       const line = 'Welcome to GitHub!'
       const container = document.createElement('div')

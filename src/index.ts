@@ -99,9 +99,11 @@ async function typeLines(
     if (characterDelay === 0) {
       contentElement.append(lines[lineIndex])
     } else {
-      for (const character of lines[lineIndex].split('')) {
+      const text = document.createTextNode('')
+      for (const character of lines[lineIndex]) {
         await wait(characterDelay)
-        contentElement.innerHTML += character
+        text.appendData(character)
+        if (!text.parentNode) contentElement.append(text)
       }
     }
 
